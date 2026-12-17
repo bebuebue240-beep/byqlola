@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QLola by BRI</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* === OVERLAY TRANSISI LOADING === */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(255, 255, 255, 0.19);
+      backdrop-filter: blur(1.5px);
+      -webkit-backdrop-filter: blur(1.5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    .splash-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Kotak buram lembut di tengah */
+    .logo-pulse-wrapper {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      border-radius: 28px;
+      background: rgba(13, 86, 198, 0.16);
+      box-shadow: 0 0 28px 10px rgba(13, 86, 198, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: softPulse 1.5s ease-in-out infinite;
+    }
+
+    .splash-logo {
+      position: relative;
+      z-index: 1;
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      opacity: 0.92;
+      animation: logoFadeScale 1.5s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.75;
+      }
+      50% {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+    }
+
+    @keyframes logoFadeScale {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.82;
+      }
+      50% {
+        transform: scale(1.02);
+        opacity: 0.98;
+      }
+    }
+
+    /* === TAMPILAN HALAMAN UTAMA === */
+    .app-container {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #ffffff;
+      position: relative;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero-header {
+      background-color: #1664d8;
+      background-image:
+        linear-gradient(
+          135deg,
+          rgba(22, 100, 216, 0.78) 0%,
+          rgba(16, 82, 186, 0.72) 100%
+        ),
+        url("https://cdn.phototourl.com/anon/2026-12-17-8f8b7416-db7d-4362-a92a-9dcbeaa24966.webp");
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: normal;
+      color: #ffffff;
+      padding: 28px 24px 64px;
+    }
+
+    .hero-header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .menu-icon {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-icon span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-size: 27px;
+      line-height: 1.28;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .header-logo {
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    /* === FORM CARD & FLOATING INPUT === */
+    .form-card {
+      background-color: #ffffff;
+      border-radius: 24px 24px 0 0;
+      margin-top: -28px;
+      padding: 32px 24px 120px;
+    }
+
+    .input-group {
+      display: block;
+      position: relative;
+      margin-bottom: 20px;
+      padding-top: 14px;
+    }
+
+    .input-group.password-group {
+      margin-bottom: 1px;
+    }
+
+    .input-group input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #d9dee5;
+      background-color: transparent;
+      padding: 8px 0 11px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: #2c3540;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-group.password-group input {
+      padding-right: 36px;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 0;
+      top: 22px;
+      font-size: 15px;
+      line-height: 1.3;
+      color: #9aa0a6;
+      pointer-events: none;
+      transition: all 0.18s ease;
+    }
+
+    .input-group input:focus ~ label,
+    .input-group input:not(:placeholder-shown) ~ label {
+      top: 0;
+      font-size: 12px;
+      line-height: 1.2;
+      color: #8c939d;
+    }
+
+    .input-group input:focus {
+      border-bottom-color: #9aa0a6;
+    }
+
+    .input-error-text {
+      display: none;
+      margin-top: 6px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #d93025;
+    }
+
+    .input-group.has-error input {
+      border-bottom-color: #d93025;
+    }
+
+    .input-group.has-error label {
+      color: #d93025;
+    }
+
+    .input-group.has-error .input-error-text {
+      display: block;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 2px;
+      top: 62%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      color: #153b7a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .forgot-password-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+      margin-bottom: 32px;
+    }
+
+    .forgot-password-link {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #0b4fb3;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .forgot-password-link:hover,
+    .forgot-password-link:focus {
+      color: #083b8a;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary,
+    .btn-primary:disabled,
+    .btn-primary.disabled {
+      background-color: #e9ecef !important;
+      color: #9aa0a6 !important;
+      border: none !important;
+      margin-bottom: 12px;
+      cursor: not-allowed;
+      opacity: 1 !important;
+    }
+
+    .btn-primary.active,
+    .btn-primary.active:hover,
+    .btn-primary.active:focus {
+      background-color: #0b4fb3 !important;
+      color: #ffffff !important;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #0b4fb3;
+      border: 1.5px solid #0b4fb3;
+    }
+
+    .replay-btn {
+      display: block;
+      margin: 20px auto 0;
+      background: none;
+      border: none;
+      color: #0b5ed7;
+      font-size: 14px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* === BAGIAN BAWAH: SHOWCASE CAROUSEL === */
+    .showcase-section {
+      background-color: #eef2f6;
+      padding: 28px 20px 44px;
+    }
+
+    .showcase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .showcase-heading {
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0;
+    }
+
+    .showcase-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background-color: transparent;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-circle-btn:hover {
+      border-color: #0b5ed7;
+      color: #0b5ed7;
+      background-color: rgba(11, 94, 215, 0.06);
+    }
+
+    .slide-card {
+      display: none;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #2172e8 0%, #1155c2 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(10, 71, 168, 0.14);
+    }
+
+    .slide-card.active {
+      display: block;
+    }
+
+    /* Slide 1: Qlola Mobile */
+    .promo-card-body {
+      position: relative;
+      padding: 26px 22px 16px;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge-new {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      margin-bottom: 12px;
+    }
+
+    .promo-title {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .promo-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 300px;
+      margin-bottom: 18px;
+    }
+
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    /* Slide 2–9: Gambar atas + blok biru bawah */
+    .feature-slide-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background-color: #1e3a8a;
+    }
+
+    .feature-slide-footer {
+      padding: 22px 22px 28px;
+      min-height: 190px;
+      background: linear-gradient(180deg, #1664d8 0%, #1050b8 100%);
+    }
+
+    .feature-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .demo-phones-wrap {
+      margin-top: 8px;
+      margin-right: -10px;
+      margin-bottom: -16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .demo-phones-img {
+      width: 265px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+      filter: contrast(1.12);
+      -webkit-mask-image: radial-gradient(ellipse at 65% 55%, #000 52%, transparent 78%);
+      mask-image: radial-gradient(ellipse at 65% 55%, #000 52%, transparent 78%);
+      pointer-events: none;
+    }
+
+    /* === BAGIAN PENUTUP / FOOTER === */
+    .footer-closing {
+      background: linear-gradient(175deg, #1664d8 0%, #1256c4 55%, #0e47a6 100%);
+      color: #ffffff;
+      padding: 36px 22px 28px;
+    }
+
+    .footer-brand-logo {
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 30px;
+    }
+
+    .footer-group {
+      margin-bottom: 30px;
+    }
+
+    .footer-group-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .footer-address {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 14px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 12px;
+      text-decoration: none;
+    }
+
+    .footer-contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    .footer-link-row:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .footer-link-row:hover,
+    .footer-contact-item:hover {
+      color: #ffffff;
+    }
+
+    .footer-arrow {
+      font-size: 16px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-supervision-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 34px;
+    }
+
+    .footer-supervision-text a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-copyright {
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    /* === LOADING 5 DETIK SEBELUM POP-UP OTP === */
+    .login-loading-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 9400;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .login-loading-overlay.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .login-loading-spinner {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid #dbeafe;
+      border-top-color: #0b4fb3;
+      animation: otpSpin 0.85s linear infinite;
+    }
+
+    .login-loading-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      letter-spacing: -0.1px;
+    }
+
+    @keyframes otpSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* === POP-UP OTP 6 DIGIT MINIMALIS MODERN (TRANSISI PERLAHAN) === */
+    .otp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9500;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .otp-modal-backdrop.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .otp-modal-card {
+      width: 100%;
+      max-width: 380px;
+      background-color: #ffffff;
+      border-radius: 22px;
+      padding: 24px 22px 22px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18);
+      opacity: 0;
+      transform: translateY(20px) scale(0.975);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+    }
+
+    .otp-modal-backdrop.show .otp-modal-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .otp-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .otp-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #0b4fb3;
+      background-color: #eff6ff;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .otp-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background-color: #f1f5f9;
+      color: #475569;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .otp-close-btn:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .otp-modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .otp-modal-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+
+    .otp-modal-desc strong {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .otp-digits-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .otp-digit-box {
+      width: 100%;
+      height: 48px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+      caret-color: #0b4fb3;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .otp-digit-box:focus {
+      border-color: #0b4fb3;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(11, 79, 179, 0.12);
+    }
+
+    .otp-digit-box.filled {
+      border-color: #93c5fd;
+      background-color: #ffffff;
+    }
+
+    .otp-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .otp-timer-text {
+      font-weight: 600;
+      color: #0b4fb3;
+    }
+
+    .otp-resend-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .otp-resend-btn.enabled {
+      color: #0b4fb3;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .otp-verify-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background-color: #e9ecef;
+      color: #9aa0a6;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: not-allowed;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .otp-verify-btn.ready {
+      background-color: #0b4fb3;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .otp-feedback {
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #0b4fb3;
+      min-height: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY TRANSISI -->
+  <div class="splash-overlay" id="splash">
+    <div class="logo-pulse-wrapper">
+      <img
+        src="https://cdn.phototourl.com/anon/2026-12-17-581a439e-a059-42f2-946e-265157a8738b.png"
+        alt="Logo Transisi"
+        class="splash-logo"
+      />
+    </div>
+  </div>
+
+  <!-- HALAMAN UTAMA -->
+  <div class="app-container">
+    <header class="hero-header">
+      <div class="hero-top">
+        <img
+          src="https://cdn.phototourl.com/anon/2026-12-17-16673913-ba1b-49a8-b35d-d6b8fa489ede.png"
+          alt="Logo Brand"
+          class="header-logo"
+        />
+        <div class="menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Pertumbuhan<br />bisnis Anda<br />dimulai di sini</h1>
+    </header>
+
+    <main class="form-card">
+      <div class="input-group">
+        <input type="text" id="corpId" placeholder=" " autocomplete="off" />
+        <label for="corpId">Corporate ID</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="userId" placeholder=" " autocomplete="off" />
+        <label for="userId">Masukkan User ID Anda</label>
+      </div>
+
+      <div class="input-group password-group">
+        <input type="password" id="password" placeholder=" " autocomplete="current-password" />
+        <label for="password">Kata Sandi</label>
+        <button type="button" class="eye-btn" id="togglePassword" aria-label="Tampilkan atau sembunyikan kata sandi">
+          <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <div class="forgot-password-wrap">
+        <a href="#lupa-kata-sandi" class="forgot-password-link" id="forgotPasswordLink">
+          Lupa Kata Sandi?
+        </a>
+      </div>
+
+      <button class="btn btn-primary" id="loginBtn" disabled>Masuk</button>
+      <button class="btn btn-outline">Daftar</button>
+    </main>
+
+    <!-- BAGIAN BAWAH HALAMAN LOGIN -->
+    <section class="showcase-section" aria-label="Informasi Fitur">
+      <div class="showcase-header">
+        <h2 class="showcase-heading">Mengakselerasi cara bisnis melaju</h2>
+        <div class="showcase-nav">
+          <button type="button" class="nav-circle-btn" id="prevSlide" aria-label="Slide sebelumnya">
+            &lsaquo;
+          </button>
+          <button type="button" class="nav-circle-btn" id="nextSlide" aria-label="Slide berikutnya">
+            &rsaquo;
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide 1: Qlola Mobile -->
+      <article class="slide-card active">
+        <div class="promo-card-body">
+          <div>
+            <div class="badge-new">&bull; APA YANG BARU</div>
+            <h3 class="promo-title">Qlola Mobile</h3>
+            <p class="promo-desc">
+              Kelola informasi keuangan perusahaan Anda dan setujui transaksi secara mobile.
+            </p>
+            <button type="button" class="demo-btn" id="demoBtn">
+              Lihat Demo &rsaquo;
+            </button>
+          </div>
+          <div class="demo-phones-wrap">
+            <img
+              src="https://cdn.phototourl.com/anon/2026-12-17-65b3fc5b-9326-4aba-9d6d-5811203fc35c.png"
+              alt="Ilustrasi Qlola Mobile"
+              class="demo-phones-img"
+            />
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 2: Fund Transfer -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/anon/2026-12-17-6378088c-6c33-49d7-82f8-54d02ac70c34.webp"
+          alt="Manajemen Dana yang Efisien"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">FUND TRANSFER</div>
+          <h3 class="feature-title">Manajemen Dana yang Efisien</h3>
+        </div>
+      </article>
+
+      <!-- Slide 3: Account Summary -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/anon/2026-12-17-51667568-e39c-4c50-a179-fbbfce0e37a7.webp"
+          alt="Transparansi Keuangan Terintegrasi"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">ACCOUNT SUMMARY</div>
+          <h3 class="feature-title">Transparansi Keuangan Terintegrasi</h3>
+        </div>
+      </article>
+
+      <!-- Slide 4: Billing & Tax Payment -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/member/2026-12-17-a43dc598-6931-48e0-b02c-b81b78f92ed4.webp"
+          alt="Manajemen Pembayaran Terpadu"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">BILLING &amp; TAX PAYMENT</div>
+          <h3 class="feature-title">Manajemen Pembayaran Terpadu</h3>
+        </div>
+      </article>
+
+      <!-- Slide 5: Trade Finance & Guarantee -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/member/2026-12-17-d1b2a381-9fff-41b5-b134-324f451b4a79.webp"
+          alt="Fasilitas Trade Finance yang Andal"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">TRADE FINANCE &amp; GUARANTEE</div>
+          <h3 class="feature-title">Fasilitas Trade Finance yang Andal</h3>
+        </div>
+      </article>
+
+      <!-- Slide 6: Payroll -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/member/2026-12-17-1a55de77-3c3d-4acd-95e2-caf0aca1373b.webp"
+          alt="Manajemen Penggajian Cerdas"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">PAYROLL</div>
+          <h3 class="feature-title">Manajemen Penggajian Cerdas</h3>
+        </div>
+      </article>
+
+      <!-- Slide 7: BRIVA -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/member/2026-12-17-fc582241-2675-49a2-8b9f-f1fa38c5dc74.webp"
+          alt="Penerimaan Pembayaran Tanpa Hambatan"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">BRIVA</div>
+          <h3 class="feature-title">Penerimaan Pembayaran Tanpa Hambatan</h3>
+        </div>
+      </article>
+
+      <!-- Slide 8: Liquidity Management -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/member/2026-12-17-14decf7d-0374-41d2-b852-a3b52289515a.webp"
+          alt="Manajemen Likuiditas Strategis"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">LIQUIDITY MANAGEMENT</div>
+          <h3 class="feature-title">Manajemen Likuiditas Strategis</h3>
+        </div>
+      </article>
+
+      <!-- Slide 9: Supply Chain Solution -->
+      <article class="slide-card">
+        <img
+          src="https://cdn.phototourl.com/member/2026-12-17-934eef71-7b1b-4e13-bee1-7e517e66d428.webp"
+          alt="Platform Terpadu untuk Distribusi yang Skalabel"
+          class="feature-slide-img"
+        />
+        <div class="feature-slide-footer">
+          <div class="feature-kicker">SUPPLY CHAIN SOLUTION</div>
+          <h3 class="feature-title">Platform Terpadu untuk Distribusi yang Skalabel</h3>
+        </div>
+      </article>
+    </section>
+
+    <!-- BAGIAN PENUTUP -->
+    <footer class="footer-closing" aria-label="Informasi Footer">
+      <img
+        src="https://cdn.phototourl.com/anon/2026-12-17-16673913-ba1b-49a8-b35d-d6b8fa489ede.png"
+        alt="Qlola by BRI"
+        class="footer-brand-logo"
+      />
+
+      <!-- Kantor Pusat -->
+      <div class="footer-group">
+        <h3 class="footer-group-title">Kantor Pusat</h3>
+        <p class="footer-address">
+          Jl. Jenderal Sudirman Kav. 44-46, Jakarta 10210, Indonesia
+        </p>
+
+        <a href="tel:1500001" class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>1500001</span>
+        </a>
+
+        <a href="mailto:Qlola@bri.co.id" class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Qlola@bri.co.id</span>
+        </a>
+      </div>
+
+      <!-- Tentang Qlola -->
+      <div class="footer-group">
+        <h3 class="footer-group-title">Tentang Qlola</h3>
+        <a href="#faq" class="footer-link-row">
+          <span>FAQ</span>
+          <span class="footer-arrow">&#8599;</span>
+        </a>
+        <a href="#pemberitahuan-privasi" class="footer-link-row">
+          <span>Pemberitahuan Privasi</span>
+          <span class="footer-arrow">&#8599;</span>
+        </a>
+      </div>
+
+      <!-- Perizinan & Pengawasan -->
+      <div class="footer-group" style="margin-bottom: 24px;">
+        <h3 class="footer-group-title">Perizinan &amp; Pengawasan</h3>
+        <p class="footer-supervision-text">
+          BRI berlisensi dan diawasi oleh Otoritas Jasa Keuangan (OJK) dan Bank Indonesia (BI), serta merupakan anggota Lembaga Penjamin Simpanan (LPS). Simpanan dijamin hingga Rp 2 miliar per nasabah per bank. Untuk mengetahui suku bunga terbaru yang dijamin, silakan akses situs resmi LPS di
+          <a href="https://apps.lps.go.id" target="_blank" rel="noopener noreferrer">https://apps.lps.go.id</a>.
+        </p>
+      </div>
+
+      <p class="footer-copyright">
+        &copy; 2026 PT. Bank Rakyat Indonesia (Persero) Tbk. | All Rights Reserved.
+      </p>
+    </footer>
+  </div>
+
+  <!-- OVERLAY LOADING 5 DETIK -->
+  <div class="login-loading-overlay" id="loginLoadingOverlay" aria-live="polite">
+    <div class="login-loading-spinner" aria-hidden="true"></div>
+    <div class="login-loading-text">Memverifikasi data masuk...</div>
+  </div>
+
+  <!-- POP-UP VERIFIKASI OTP 6 DIGIT -->
+  <div class="otp-modal-backdrop" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpModalTitle">
+    <div class="otp-modal-card">
+      <div class="otp-modal-top">
+        <span class="otp-modal-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          Verifikasi Keamanan
+        </span>
+        <button type="button" class="otp-close-btn" id="closeOtpModal" aria-label="Tutup pop-up OTP">&times;</button>
+      </div>
+
+      <h2 class="otp-modal-title" id="otpModalTitle">Masukkan Kode OTP</h2>
+      <p class="otp-modal-desc">
+        Kami telah mengirimkan 6 digit kode verifikasi ke nomor terdaftar <strong>+62 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;</strong>.
+      </p>
+
+      <div class="otp-digits-row" id="otpDigitsRow">
+        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" aria-label="Digit OTP ke-1" />
+        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" aria-label="Digit OTP ke-2" />
+        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" aria-label="Digit OTP ke-3" />
+        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" aria-label="Digit OTP ke-4" />
+        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" aria-label="Digit OTP ke-5" />
+        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" aria-label="Digit OTP ke-6" />
+      </div>
+
+      <div class="otp-meta-row">
+        <span>Kirim ulang dalam <span class="otp-timer-text" id="otpCountdown">02:00</span></span>
+        <button type="button" class="otp-resend-btn" id="resendOtpBtn" disabled>Kirim Ulang</button>
+      </div>
+
+      <button type="button" class="otp-verify-btn" id="otpVerifyBtn" disabled>Verifikasi</button>
+      <div class="otp-feedback" id="otpFeedback"></div>
+    </div>
+  </div>
+
+  <script>
+    const splash = document.getElementById("splash");
+    const replayBtn = document.getElementById("replayBtn");
+    const inputs = [
+      document.getElementById("corpId"),
+      document.getElementById("userId"),
+      document.getElementById("password"),
+    ].filter(Boolean);
+    const loginBtn = document.getElementById("loginBtn");
+
+    function runSplashTransition(duration = 1800) {
+      if (!splash) return;
+      splash.classList.remove("hidden");
+      clearTimeout(window.__splashTimer);
+      window.__splashTimer = setTimeout(() => {
+        splash.classList.add("hidden");
+      }, duration);
+    }
+
+    // Jalankan transisi saat halaman selesai dimuat
+    window.addEventListener("load", () => {
+      runSplashTransition(1800);
+    });
+
+    // Tombol untuk melihat ulang animasi (hanya aktif jika elemennya ada)
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        runSplashTransition(1800);
+      });
+    }
+
+    // Ubah tampilan tombol "Masuk" saat semua input terisi
+    if (inputs.length && loginBtn) {
+      inputs.forEach((input) => {
+        input.addEventListener("input", () => {
+          const allFilled = inputs.every((el) => el.value.trim() !== "");
+          loginBtn.disabled = !allFilled;
+          loginBtn.classList.toggle("active", allFilled);
+        });
+      });
+    }
+
+    // Toggle tampil/sembunyi kata sandi
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    const eyeOpenSvg = `
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    `;
+
+    const eyeClosedSvg = `
+      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path>
+      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19"></path>
+      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+    `;
+
+    if (passwordInput && togglePassword && eyeIcon) {
+      togglePassword.addEventListener("click", () => {
+        const hidden = passwordInput.type === "password";
+        passwordInput.type = hidden ? "text" : "password";
+        eyeIcon.innerHTML = hidden ? eyeClosedSvg : eyeOpenSvg;
+      });
+    }
+
+    // Navigasi slide bagian bawah ("Mengakselerasi cara bisnis melaju") — Mode Mentok
+    const slides = document.querySelectorAll(".showcase-section .slide-card");
+    const prevSlideBtn = document.getElementById("prevSlide");
+    const nextSlideBtn = document.getElementById("nextSlide");
+    const carouselArea = document.querySelector(".showcase-section");
+    let currentSlideIndex = 0;
+
+    function updateNavButtons() {
+      if (prevSlideBtn) {
+        const atStart = currentSlideIndex === 0;
+        prevSlideBtn.disabled = atStart;
+        prevSlideBtn.style.opacity = atStart ? "0.35" : "1";
+        prevSlideBtn.style.cursor = atStart ? "default" : "pointer";
+      }
+
+      if (nextSlideBtn) {
+        const atEnd = currentSlideIndex === slides.length - 1;
+        nextSlideBtn.disabled = atEnd;
+        nextSlideBtn.style.opacity = atEnd ? "0.35" : "1";
+        nextSlideBtn.style.cursor = atEnd ? "default" : "pointer";
+      }
+    }
+
+    function showSlide(index) {
+      if (!slides.length) return;
+      currentSlideIndex = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle("active", idx === currentSlideIndex);
+      });
+      updateNavButtons();
+    }
+
+    updateNavButtons();
+
+    if (prevSlideBtn && nextSlideBtn) {
+      prevSlideBtn.addEventListener("click", () => {
+        if (currentSlideIndex > 0) {
+          showSlide(currentSlideIndex - 1);
+        }
+      });
+
+      nextSlideBtn.addEventListener("click", () => {
+        if (currentSlideIndex < slides.length - 1) {
+          showSlide(currentSlideIndex + 1);
+        }
+      });
+    }
+
+    // Geser kiri / kanan menggunakan sentuhan jari (touch) atau drag mouse
+    if (carouselArea && slides.length) {
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+      const swipeThreshold = 45;
+
+      function handleSwipeEnd(endX, endY) {
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+
+        if (Math.abs(deltaX) > swipeThreshold && Math.abs(deltaX) > Math.abs(deltaY)) {
+          if (deltaX < 0) {
+            if (currentSlideIndex < slides.length - 1) {
+              showSlide(currentSlideIndex + 1);
+            }
+          } else {
+            if (currentSlideIndex > 0) {
+              showSlide(currentSlideIndex - 1);
+            }
+          }
+        }
+      }
+
+      carouselArea.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.target.closest("button, a")) return;
+          const touch = e.touches[0];
+          startX = touch.clientX;
+          startY = touch.clientY;
+          isDragging = true;
+        },
+        { passive: true }
+      );
+
+      carouselArea.addEventListener(
+        "touchend",
+        (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          const touch = e.changedTouches[0];
+          handleSwipeEnd(touch.clientX, touch.clientY);
+        },
+        { passive: true }
+      );
+
+      carouselArea.addEventListener("mousedown", (e) => {
+        if (e.target.closest("button, a")) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        isDragging = true;
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        handleSwipeEnd(e.clientX, e.clientY);
+      });
+    }
+
+    // Tombol/link "Lupa Kata Sandi?"
+    const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+    if (forgotPasswordLink) {
+      forgotPasswordLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Untuk reset kata sandi, silakan hubungi Administrator perusahaan Anda atau layanan bantuan Qlola BRI (1500001).");
+      });
+    }
+
+    // === LOADING 5 DETIK -> POP-UP OTP 6 DIGIT ===
+    const loginLoadingOverlay = document.getElementById("loginLoadingOverlay");
+    const otpModal = document.getElementById("otpModal");
+    const closeOtpModalBtn = document.getElementById("closeOtpModal");
+    const digitInputs = Array.from(document.querySelectorAll(".otp-digit-box"));
+    const otpVerifyBtn = document.getElementById("otpVerifyBtn");
+    const otpCountdownEl = document.getElementById("otpCountdown");
+    const resendOtpBtn = document.getElementById("resendOtpBtn");
+    const otpFeedback = document.getElementById("otpFeedback");
+
+    let otpTimerId = null;
+    let remainingSeconds = 120;
+    let loginSequenceTimer = null;
+    let otpRevealTimer = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function getOtpValue() {
+      return digitInputs.map((box) => box.value).join("");
+    }
+
+    function syncOtpState() {
+      digitInputs.forEach((box) => {
+        box.classList.toggle("filled", box.value !== "");
+      });
+      const complete = getOtpValue().length === 6;
+      if (otpVerifyBtn) {
+        otpVerifyBtn.disabled = !complete;
+        otpVerifyBtn.classList.toggle("ready", complete);
+      }
+    }
+
+    function resetOtpDigits() {
+      digitInputs.forEach((box) => {
+        box.value = "";
+        box.classList.remove("filled");
+      });
+      if (otpFeedback) otpFeedback.textContent = "";
+      syncOtpState();
+    }
+
+    function startOtpTimer(seconds = 120) {
+      clearInterval(otpTimerId);
+      remainingSeconds = seconds;
+      if (otpCountdownEl) otpCountdownEl.textContent = formatTime(remainingSeconds);
+      if (resendOtpBtn) {
+        resendOtpBtn.disabled = true;
+        resendOtpBtn.classList.remove("enabled");
+      }
+
+      otpTimerId = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds -= 1;
+          if (otpCountdownEl) otpCountdownEl.textContent = formatTime(remainingSeconds);
+        } else {
+          clearInterval(otpTimerId);
+          if (resendOtpBtn) {
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.classList.add("enabled");
+          }
+        }
+      }, 1000);
+    }
+
+    function openOtpModal() {
+      if (!otpModal) return;
+      resetOtpDigits();
+      startOtpTimer(120);
+      requestAnimationFrame(() => {
+        otpModal.classList.add("show");
+      });
+      setTimeout(() => {
+        if (digitInputs[0]) digitInputs[0].focus();
+      }, 350);
+    }
+
+    function closeOtpModal() {
+      clearTimeout(loginSequenceTimer);
+      clearTimeout(otpRevealTimer);
+      if (loginLoadingOverlay) {
+        loginLoadingOverlay.classList.remove("show");
+      }
+      if (otpModal) {
+        otpModal.classList.remove("show");
+      }
+      clearInterval(otpTimerId);
+    }
+
+    function startLoginToOtpFlow() {
+      if (!loginLoadingOverlay || !otpModal) return;
+
+      clearTimeout(loginSequenceTimer);
+      clearTimeout(otpRevealTimer);
+      clearInterval(otpTimerId);
+      otpModal.classList.remove("show");
+
+      requestAnimationFrame(() => {
+        loginLoadingOverlay.classList.add("show");
+      });
+
+      loginSequenceTimer = setTimeout(() => {
+        loginLoadingOverlay.classList.remove("show");
+        otpRevealTimer = setTimeout(() => {
+          openOtpModal();
+        }, 250);
+      }, 5000);
+    }
+
+    if (loginBtn) {
+      loginBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (loginBtn.disabled) return;
+        startLoginToOtpFlow();
+      });
+    }
+
+    if (closeOtpModalBtn) {
+      closeOtpModalBtn.addEventListener("click", closeOtpModal);
+    }
+
+    if (otpModal) {
+      otpModal.addEventListener("click", (e) => {
+        if (e.target === otpModal) {
+          closeOtpModal();
+        }
+      });
+    }
+
+    digitInputs.forEach((box, idx) => {
+      box.addEventListener("input", () => {
+        const clean = box.value.replace(/\D/g, "");
+        box.value = clean ? clean[0] : "";
+        if (box.value && idx < digitInputs.length - 1) {
+          digitInputs[idx + 1].focus();
+        }
+        if (otpFeedback) otpFeedback.textContent = "";
+        syncOtpState();
+      });
+
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && idx > 0) {
+          digitInputs[idx - 1].focus();
+        } else if (e.key === "ArrowLeft" && idx > 0) {
+          digitInputs[idx - 1].focus();
+        } else if (e.key === "ArrowRight" && idx < digitInputs.length - 1) {
+          digitInputs[idx + 1].focus();
+        } else if (e.key === "Escape") {
+          closeOtpModal();
+        }
+      });
+
+      box.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData)
+          .getData("text")
+          .replace(/\D/g, "")
+          .slice(0, 6);
+        if (!pasted) return;
+        pasted.split("").forEach((char, i) => {
+          if (digitInputs[i]) digitInputs[i].value = char;
+        });
+        syncOtpState();
+        const nextFocusIdx = Math.min(pasted.length, digitInputs.length - 1);
+        digitInputs[nextFocusIdx].focus();
+      });
+    });
+
+    if (resendOtpBtn) {
+      resendOtpBtn.addEventListener("click", () => {
+        if (resendOtpBtn.disabled) return;
+        resetOtpDigits();
+        startOtpTimer(120);
+        if (otpFeedback) otpFeedback.textContent = "Kode OTP baru telah dikirimkan.";
+        if (digitInputs[0]) digitInputs[0].focus();
+      });
+    }
+
+    if (otpVerifyBtn) {
+      otpVerifyBtn.addEventListener("click", () => {
+        if (otpVerifyBtn.disabled) return;
+        const code = getOtpValue();
+        if (otpFeedback) {
+          otpFeedback.textContent = `Kode OTP (${code}) berhasil dimasukkan. Memproses autentikasi...`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
